@@ -4,6 +4,7 @@ import { InfoPage } from "@/components/InfoPage";
 export const metadata: Metadata = {
   title: "Privacy Policy",
   description: "Read the TypePulse privacy policy and learn how information is handled.",
+  alternates: { canonical: "/privacy" },
 };
 
 export default function PrivacyPage() {

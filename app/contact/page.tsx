@@ -4,6 +4,7 @@ import { InfoPage } from "@/components/InfoPage";
 export const metadata: Metadata = {
   title: "Contact TypePulse",
   description: "Contact the TypePulse team with questions, feedback, or support requests.",
+  alternates: { canonical: "/contact" },
 };
 
 export default function ContactPage() {

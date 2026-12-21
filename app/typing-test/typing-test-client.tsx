@@ -12,7 +12,7 @@ import type { Rank } from "@/utils/rankBadge";
 import { computeMistakeAnalysis } from "@/utils/mistake";
 import { ThemeToggle } from "@/components/ThemeToggle";
 
-const DURATIONS = [60, 120, 180] as const;
+const DURATIONS = [60, 120, 180, 300] as const;
 type Difficulty = "easy" | "medium" | "hard" | "expert";
 const DEFAULT_DIFFICULTY: Difficulty = "easy";
 
@@ -46,6 +46,7 @@ type LiveMetrics = {
 
 type TestResult = LiveMetrics & {
   duration: number;
+  grossWpm: number;
   averageWpm: number;
   peakWpm: number;
   timeUsedSec: number;
@@ -77,10 +78,11 @@ function getMetrics(text: string, elapsedSeconds: number, passage: string): Live
   };
 }
 
-export default function TypingTestClient() {
-  const [duration, setDuration] = useState<Duration>(getInitialDuration);
+export default function TypingTestClient({ initialDuration }: { initialDuration?: Duration } = {}) {
+  const startingDuration = initialDuration ?? getInitialDuration();
+  const [duration, setDuration] = useState<Duration>(startingDuration);
   const [difficulty, setDifficulty] = useState<Difficulty>(DEFAULT_DIFFICULTY);
-  const [passage, setPassage] = useState(() => getPassage(getInitialDuration(), DEFAULT_DIFFICULTY));
+  const [passage, setPassage] = useState(() => getPassage(startingDuration, DEFAULT_DIFFICULTY));
   const [typedText, setTypedText] = useState("");
   const [startedAt, setStartedAt] = useState<number | null>(null);
   const [now, setNow] = useState(Date.now());
@@ -130,6 +132,7 @@ export default function TypingTestClient() {
     }
 
     const metrics = getMetrics(text, Math.max(0.1, Math.min(duration, (Date.now() - startedAt) / 1000)), passage);
+    const grossWpm = Math.round((text.length / 5 / Math.max((Date.now() - startedAt) / 60000, 1 / 60)) * 10) / 10;
     const peakWpm = peakWpmRef.current || metrics.wpm;
     const avgWpm = ((metrics.wpm + peakWpm) / 2).toFixed(1);
     const rank = calculateRank(metrics.wpm);
@@ -143,6 +146,7 @@ export default function TypingTestClient() {
     const testResult: TestResult = {
       ...metrics,
       duration,
+      grossWpm,
       averageWpm: Number(avgWpm),
       peakWpm,
       timeUsedSec: duration - timeRemaining,
@@ -259,7 +263,7 @@ export default function TypingTestClient() {
       <section className="mx-auto max-w-5xl px-6 pb-20 pt-10">
         <div className="text-center">
           <p className="font-semibold uppercase tracking-widest text-indigo-600">Typing speed test</p>
-          <h1 className="mt-3 text-4xl font-bold tracking-tight text-slate-900">Find your typing rhythm.</h1>
+          <h1 className="mt-3 text-4xl font-bold tracking-tight text-slate-900 dark:text-white">Free Online Typing Speed Test</h1>
           <p className="mx-auto mt-4 max-w-2xl text-slate-600">Choose a duration, type the highlighted passage, and get an instant WPM and accuracy score.</p>
         </div>
 
@@ -308,6 +312,14 @@ export default function TypingTestClient() {
 
             <div className="mt-6 grid grid-cols-2 sm:grid-cols-4 gap-4 text-left">
               <div className="bg-slate-50 dark:bg-slate-800 p-4 rounded-xl">
+                <p className="text-sm text-slate-500 dark:text-slate-400">Net WPM</p>
+                <p className="font-bold text-slate-900 dark:text-white">{result.wpm.toFixed(1)}</p>
+              </div>
+              <div className="bg-slate-50 dark:bg-slate-800 p-4 rounded-xl">
+                <p className="text-sm text-slate-500 dark:text-slate-400">Gross WPM</p>
+                <p className="font-bold text-slate-900 dark:text-white">{result.grossWpm.toFixed(1)}</p>
+              </div>
+              <div className="bg-slate-50 dark:bg-slate-800 p-4 rounded-xl">
                 <p className="text-sm text-slate-500 dark:text-slate-400">Rank</p>
                 <p className="font-bold text-slate-900 dark:text-white">{result.rank}</p>
               </div>
@@ -318,6 +330,10 @@ export default function TypingTestClient() {
               <div className="bg-slate-50 dark:bg-slate-800 p-4 rounded-xl">
                 <p className="text-sm text-slate-500 dark:text-slate-400">Backspace Count</p>
                 <p className="font-bold text-slate-900 dark:text-white">{backspaceCount}</p>
+              </div>
+              <div className="bg-slate-50 dark:bg-slate-800 p-4 rounded-xl">
+                <p className="text-sm text-slate-500 dark:text-slate-400">Delete Count</p>
+                <p className="font-bold text-slate-900 dark:text-white">{deleteCount}</p>
               </div>
               <div className="bg-slate-50 dark:bg-slate-800 p-4 rounded-xl">
                 <p className="text-sm text-slate-500 dark:text-slate-400">Time Used</p>

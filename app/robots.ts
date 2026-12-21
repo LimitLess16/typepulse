@@ -1,9 +1,9 @@
 import type { MetadataRoute } from "next";
 
 export default function robots(): MetadataRoute.Robots {
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://typepulse.app";
+  const baseUrl = "https://typepulse-umber.vercel.app";
   return {
-    rules: { userAgent: "*", allow: "/" },
+    rules: { userAgent: "*", allow: "/", disallow: ["/dashboard", "/history", "/progress", "/result", "/login", "/register", "/leaderboard"] },
     sitemap: `${baseUrl}/sitemap.xml`,
   };
 }

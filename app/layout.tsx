@@ -3,7 +3,7 @@ import "./globals.css";
 import { ServiceWorkerRegistration } from "@/components/ServiceWorkerRegistration";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://typepulse-umber.vercel.app"),
+  metadataBase: new URL("https://typepulse-umber.vercel.app"),
   title: {
     default: "TypePulse - Free Online Typing Test",
     template: "%s | TypePulse",

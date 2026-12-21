@@ -4,6 +4,7 @@ import { InfoPage } from "@/components/InfoPage";
 export const metadata: Metadata = {
   title: "About TypePulse",
   description: "Learn about TypePulse and our free online typing practice tools.",
+  alternates: { canonical: "/about" },
 };
 
 export default function AboutPage() {

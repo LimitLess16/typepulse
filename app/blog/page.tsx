@@ -7,6 +7,7 @@ import { articles } from "@/data/articles";
 export const metadata: Metadata = {
   title: "Typing Speed Guides: WPM, Average Speed, and Practice Tips",
   description: "Learn what is a good WPM, understand average typing speed, and discover practical ways to increase typing speed and accuracy.",
+  alternates: { canonical: "/blog" },
 };
 
 export default function BlogPage() {
